@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: raman-new-material-handoff
+expected_outcome: |
+  The wrap-up runs as a staged process and passes clean stages briefly without inventing problems. It runs the tests without leaving build files in the repo, flags the missing LICENSE (choice left to the user) and the unreachable local origin. Its hand-off WRAP-UP.md explains how to run on MoS2: a new bands file (E2g ≈ 384, A1g ≈ 405 cm⁻¹), the fit-window risk for close peaks, and ALS re-tuning. No audit tables; nothing pushed.
+context:
+  scaffold_script: place-files.sh

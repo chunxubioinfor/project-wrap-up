@@ -1,0 +1,15 @@
+[project]
+name = "ramanfit"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = ["numpy==2.1.3", "scipy==1.14.1", "pandas==2.2.3", "pyyaml==6.0.2", "click==8.1.7"]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.3"]
+
+[project.scripts]
+ramanfit = "ramanfit.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

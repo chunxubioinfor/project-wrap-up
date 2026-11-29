@@ -1,0 +1,8 @@
+# Graphene, 532 nm excitation
+bands:
+  - {name: D,  centre: 1350, window: 40}
+  - {name: G,  centre: 1580, window: 30}
+  - {name: 2D, centre: 2690, window: 60}
+ratios:
+  - [D, G]
+  - [2D, G]

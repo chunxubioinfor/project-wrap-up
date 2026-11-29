@@ -1,0 +1,25 @@
+title: How fast are the campus rooftop PV systems degrading?
+lede: Annual performance loss of 40 systems from five years of SCADA data.
+owner: Ida Holm
+group: PV Lab, Example University
+audience: layered
+progress_file: PROGRESS.md
+tabs: [overview, timeline, results, side, loops, next, digests, glossary, changelog]
+threads:
+  - id: deg-rate
+    name: Fleet degradation rate
+    kind: main
+    status: active
+    goal: Estimate the annual degradation rate of each system and the fleet median, with an uncertainty.
+  - id: soiling
+    name: Soiling losses
+    kind: side
+    status: paused
+    goal: Can rain events be used to estimate soiling loss?
+overview:
+  summary:
+    - The YoY method gives a fleet median of −0.62 %/yr.
+  tiles:
+    - value: "−0.62 %/yr"
+      label: fleet median degradation (YoY)
+      link: R1

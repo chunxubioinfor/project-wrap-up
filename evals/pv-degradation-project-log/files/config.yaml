@@ -1,0 +1,8 @@
+data_dir: data/scada
+out: results/degradation_rates.csv
+timezone: Europe/Copenhagen
+filters:
+  min_poa_wm2: 600          # irradiance threshold
+  clear_sky_ratio: 0.8      # tuned on 2021 data for Lyngby; see project log
+  exclude_clipping: true
+  max_t_mod_c: 70
