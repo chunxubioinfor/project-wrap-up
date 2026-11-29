@@ -1,0 +1,15 @@
+{
+  "name": "project-wrap-up",
+  "description": "Claude Code plugins by Chunxu Han for research projects.",
+  "owner": {
+    "name": "Chunxu Han",
+    "url": "https://github.com/chunxubioinfor"
+  },
+  "plugins": [
+    {
+      "name": "project-wrap-up",
+      "source": "./",
+      "description": "Step-by-step project wrap-up and hand-off document for Claude Code"
+    }
+  ]
+}

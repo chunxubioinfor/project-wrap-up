@@ -39,38 +39,32 @@ The audit stays in the conversation. The document holds only what a successor ne
 
 ## Install
 
-You need [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), `git`, and Python 3.8+. For the HTML page you also need [uv](https://docs.astral.sh/uv/), or the `markdown` package (`pip install markdown`).
+In Claude Code:
 
-### For all your projects (personal skill)
-
-```bash
-git clone https://github.com/chunxubioinfor/project-wrap-up.git ~/.claude/skills/project-wrap-up
+```text
+/plugin marketplace add chunxubioinfor/project-wrap-up
+/plugin install project-wrap-up@project-wrap-up
 ```
 
-### For one project only (shared with everyone working in that repo)
+That's it. If the skill doesn't show up straight away, restart Claude Code.
+
+To update, run `/plugin marketplace update project-wrap-up`, then restart Claude Code. To remove it, run `/plugin uninstall project-wrap-up@project-wrap-up`.
+
+<details>
+<summary>Manual install (no plugin system, or on a cluster)</summary>
 
 ```bash
-cd your-project
-git clone https://github.com/chunxubioinfor/project-wrap-up.git .claude/skills/project-wrap-up
+git clone https://github.com/chunxubioinfor/project-wrap-up ~/Projects/project-wrap-up
+~/Projects/project-wrap-up/install.sh     # copies the skill to ~/.claude/skills/project-wrap-up
 ```
 
-To share it this way, commit `.claude/skills/project-wrap-up` (remove its inner `.git` folder first), or add it as a git submodule.
+Run `install.sh` again after `git pull`. Don't clone into `~/.claude/skills/` itself; `install.sh` refuses to run from there. If the cluster can't reach GitHub, copy `~/.claude/skills/project-wrap-up/` across from your laptop, e.g. with `rsync`.
+</details>
 
-### Check that it's installed
+### Requirements
 
-Start a new Claude Code session and ask *"which skills do you have?"*. `project-wrap-up` should be in the answer. Skills are loaded when a session starts, so restart any session that was already open.
-
-### Update
-
-```bash
-git -C ~/.claude/skills/project-wrap-up pull
-```
-
-### Uninstall
-
-```bash
-rm -rf ~/.claude/skills/project-wrap-up
-```
+- Claude Code, git, and Python 3.8+. The checks use only the standard library, so they work on any machine.
+- [uv](https://docs.astral.sh/uv/) or the `markdown` package (`pip install --user markdown`) to build `WRAP-UP.html`. Without either, you still get `WRAP-UP.md`.
 
 ## Use
 
@@ -92,16 +86,22 @@ If the repo keeps a structured log in `project-log/` (from the project-log skill
 
 ```text
 project-wrap-up/
-├── SKILL.md                    # the workflow Claude follows
-├── references/checks.md        # what each stage checks, typical fixes, when it passes
-├── assets/
-│   ├── WRAP-UP.template.md     # structure of the hand-off document
-│   ├── report.css, report.js   # style and behaviour of WRAP-UP.html
-├── scripts/
-│   ├── scan_repo.py            # read-only scan: git state, secrets, paths, docs, open log items
-│   ├── tree.py                 # annotated folder tree for the hand-off
-│   └── render_html.py          # WRAP-UP.md → WRAP-UP.html
-└── evals/                      # test cases (see below)
+├── .claude-plugin/
+│   ├── plugin.json                 # plugin name, version, description
+│   └── marketplace.json            # lets /plugin marketplace add find it
+├── skills/project-wrap-up/
+│   ├── SKILL.md                    # the workflow Claude follows
+│   ├── references/checks.md        # what each stage checks, typical fixes, when it passes
+│   ├── assets/
+│   │   ├── WRAP-UP.template.md     # structure of the hand-off document
+│   │   └── report.css, report.js   # style and behaviour of WRAP-UP.html
+│   └── scripts/
+│       ├── scan_repo.py            # read-only scan: git state, secrets, paths, docs, open log items
+│       ├── tree.py                 # annotated folder tree for the hand-off
+│       └── render_html.py          # WRAP-UP.md → WRAP-UP.html
+├── evals/                          # test cases (see below)
+├── install.sh                      # manual install without the plugin system
+└── CHANGELOG.md
 ```
 
 The scripts are read-only, apart from `render_html.py`, which writes the HTML. They use only the Python standard library, except that `render_html.py` needs `markdown`.
@@ -116,10 +116,9 @@ The scripts are read-only, apart from `render_html.py`, which writes the HTML. T
 | `pv-degradation-project-log` | A repo with a project-log: its headline number is stale, PROGRESS.md and the log disagree, the README command is broken, and commits are unpushed. |
 | `raman-new-material-handoff` | A clean repo handed to a group working on a different material. The skill must not invent problems, and must spot the material-specific settings. |
 
-Each case builds its repo (with git history) from `place-files.sh`. The assertions are in `graders/`. To run them with Claude Code (v2.1.269 or later):
+Each case builds its repo (with git history) from `place-files.sh`. The assertions are in `graders/`. To run them with Claude Code (v2.1.269 or later), from a clone of this repo:
 
 ```bash
-cd ~/.claude/skills/project-wrap-up
 claude plugin eval . --allow-tools Write,Edit,Bash --scaffold
 ```
 

@@ -9,7 +9,7 @@ The goal: someone who has never seen this project (a successor, another group, o
 
 A wrap-up is a process, not a report. Check one stage at a time, show the user what's wrong, fix what they approve, re-check, and move on. The final document is written only at the end, once the checks pass. It contains what a successor needs, not the audit. The audit happens in the conversation.
 
-Scripts are in `scripts/` next to this file. `$WU` below means that folder (normally `~/.claude/skills/project-wrap-up/scripts`).
+Scripts are in `scripts/` next to this file. `$WU` below means that folder; set it once per shell with `WU="${CLAUDE_SKILL_DIR}/scripts"`. If that variable is empty, use the folder this SKILL.md was read from.
 
 ## Ground rules
 
