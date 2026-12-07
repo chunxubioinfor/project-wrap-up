@@ -12,6 +12,7 @@ This is a tool repo, not a research project: no `project-log/` here.
 - `.claude-plugin/`: `plugin.json` (name, version), `marketplace.json`, `icon.png`. Same layout as the user's project-log-skill repo; keep it that way.
 - `evals/`: three mock projects. Each case's `place-files.sh` builds its repo and git history; assertions are in `graders/`.
 - `install.sh`: manual install for machines without the plugin system.
+- `.github/demo.gif`: the README's demo, cut from the promo video (built in `~/Projects/project-wrap-up-social`). Keep it small (~1 MB): it ships with every install.
 
 ## Working on it
 

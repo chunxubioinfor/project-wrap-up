@@ -4,6 +4,8 @@ A [Claude Code](https://claude.com/claude-code) skill for closing out a research
 
 You say *"let's wrap up this project"*. Claude then walks you through six checks, one at a time. At each one it shows what's wrong and proposes fixes, applies only the fixes you approve, and re-checks. At the end it writes a hand-off document, `WRAP-UP.md`, plus a self-contained `WRAP-UP.html`.
 
+<p align="center"><img src=".github/demo.gif" width="460" alt="The six checks stamped one by one on a receipt, then the hand-off packed into a box addressed to the successor"></p>
+
 ## What it does
 
 **1. Six check stages, in order.** Each stage ends with a short checkpoint: what it found, the fixes it proposes, and what needs your decision.
